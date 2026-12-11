@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 — Interactive English Practice</title>
+<style>
+:root{--blue:#244a8f;--pale:#eef3ff;--ink:#172033;--muted:#667085;--green:#16834a;--red:#c43b3b}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#183b78,#3566b5);color:white;padding:28px 18px}
+.wrap{max-width:900px;margin:auto;padding:0 16px}h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}header p{margin:0;color:#e4ecff}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff20;border:1px solid #ffffff50;padding:7px 12px;border-radius:20px;font-size:14px}
+main{padding:24px 0 50px}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.progress{height:9px;background:#dce3f1;border-radius:20px;overflow:hidden;margin:10px 0 22px}.bar{height:100%;width:0;background:#3566b5;transition:width .2s}
+.card{background:white;border:1px solid #e3e8f2;border-radius:15px;padding:19px;margin:13px 0;box-shadow:0 3px 12px #1d355710}
+.tag{display:inline-block;color:#244a8f;background:var(--pale);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold;margin-bottom:9px}
+.qtitle{font-weight:700;margin:0 0 13px}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #e1e6ef;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.option:hover{background:#f7f9ff;border-color:#9db4e6}.option input{margin-top:5px;accent-color:#244a8f}.option.correct{border-color:#45a875;background:#edfaf2}.option.wrong{border-color:#d86b6b;background:#fff1f1}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.primary{background:#244a8f;color:white}.secondary{background:#e8edf7;color:#23395f}.primary:disabled{opacity:.5;cursor:not-allowed}
+#result{display:none;background:white;border:1px solid #dce4f2;border-radius:15px;padding:22px;margin:20px 0}
+.score{font-size:32px;font-weight:800;color:#244a8f}.small{color:var(--muted);font-size:14px}.feedback{font-size:14px;margin-top:8px;color:#475467}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){.card{padding:15px}.toolbar button{flex:1}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>Unit 2 — Interactive English Practice</h1>
+<p>Vocabulary • Grammar • Writing • Reading • Translation</p>
+<div class="meta"><span class="pill">40 questions</span><span class="pill">1 mark each</span><span class="pill">Automatic correction</span></div></div></header>
+<main class="wrap">
+<div class="toolbar"><div><strong id="answered">Answered: 0 / 40</strong><div class="small">Choose one answer for every question, then submit.</div></div><button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="quiz"></div>
+<div class="toolbar"><button class="primary" id="submit">Submit answers</button><button class="secondary" id="reset">Try again</button></div>
+<section id="result" aria-live="polite"></section>
+</main><footer>Practice quiz • Share this HTML file with learners to let them complete it in a browser.</footer>
+<script>
+const questions = [{"id": 1, "q": "My university English ______ encouraged me to become a teacher.", "opts": ["lecturer", "scenery", "dictionary", "tourist"], "a": 0, "cat": "Vocabulary"}, {"id": 2, "q": "Thinking that every scientist is socially awkward is a common ______.", "opts": ["scenario", "stereotype", "scene", "scenery"], "a": 1, "cat": "Vocabulary"}, {"id": 3, "q": "Mona ______ for two hours when the electricity went off.", "opts": ["has studied", "had been studying", "studies", "is studying"], "a": 1, "cat": "Grammar"}, {"id": 4, "q": "The nurse received an ______ for her excellent service.", "opts": ["award", "effort", "appointment", "advice"], "a": 0, "cat": "Vocabulary"}, {"id": 5, "q": "After years of training, he became a fully ______ engineer.", "opts": ["qualification", "qualified", "quality", "qualify"], "a": 1, "cat": "Vocabulary"}, {"id": 6, "q": "Having ______ her homework, Salma went out.", "opts": ["finish", "finishing", "finished", "finishes"], "a": 2, "cat": "Grammar"}, {"id": 7, "q": "Kareem is not ______ his older brother.", "opts": ["as patient as", "patient than", "so patient", "more patient as"], "a": 0, "cat": "Grammar"}, {"id": 8, "q": "I last visited Luxor in 2019. I ______ there since then.", "opts": ["didn't go", "hadn't gone", "haven't been", "won't go"], "a": 2, "cat": "Grammar"}, {"id": 9, "q": "The students made valuable ______ to the school project.", "opts": ["contributions", "fuss", "noise", "fortune"], "a": 0, "cat": "Vocabulary"}, {"id": 10, "q": "Marie Curie was a famous ______ who researched radioactivity.", "opts": ["artist", "physicist", "archaeologist", "novelist"], "a": 1, "cat": "Vocabulary"}, {"id": 11, "q": "My brother ______ and got dressed quickly.", "opts": ["showered himself", "showered by himself", "showered to himself", "was showering him"], "a": 0, "cat": "Grammar"}, {"id": 12, "q": "Have you read ______ newspaper today?", "opts": ["today", "todays", "today's", "todays'"], "a": 2, "cat": "Grammar"}, {"id": 13, "q": "Unfair treatment of people because of their background is called ______.", "opts": ["equality", "prejudice", "freedom", "achievement"], "a": 1, "cat": "Vocabulary"}, {"id": 14, "q": "Solar power is an ______ source of energy.", "opts": ["alternative", "alter", "placement", "replace"], "a": 0, "cat": "Vocabulary"}, {"id": 15, "q": "Nobody in the team is ______ as Nour at solving problems.", "opts": ["so efficient", "as efficient", "more efficient", "most efficient"], "a": 1, "cat": "Grammar"}, {"id": 16, "q": "The author won several literary ______ during her career.", "opts": ["rewards", "wards", "awards", "cups"], "a": 2, "cat": "Vocabulary"}, {"id": 17, "q": "A transition is a word or phrase that ______.", "opts": ["connects ideas and guides the reader", "states the title of an essay", "replaces supporting evidence", "introduces an unrelated topic"], "a": 0, "cat": "Writing"}, {"id": 18, "q": "Which sequence shows the main parts of a persuasive essay?", "opts": ["Conclusion, examples, title", "Introduction, thesis, body paragraphs, conclusion", "Details, title, questions, answer", "Topic sentence, title, bibliography"], "a": 1, "cat": "Writing"}, {"id": 19, "q": "Which sentence is the strongest persuasive thesis?", "opts": ["Many people use bicycles.", "Bicycles have two wheels.", "Cities should build safer bicycle lanes to reduce traffic and pollution.", "Bicycles were invented a long time ago."], "a": 2, "cat": "Writing"}, {"id": 20, "q": "Like an essay, an effective speech usually has ______.", "opts": ["an introduction, a body and a conclusion", "exactly five paragraphs", "every sentence written word for word", "no central idea"], "a": 0, "cat": "Writing"}, {"id": 21, "q": "Read the passage: Bees help many flowering plants reproduce by transferring pollen. While collecting nectar, a bee carries pollen from one flower to another. This process supports the growth of fruits and seeds. Which is the main idea?", "opts": ["Bees are dangerous insects.", "Bees play an important role in pollination.", "All flowers produce nectar.", "Seeds do not need flowers."], "a": 1, "cat": "Reading"}, {"id": 22, "q": "According to the passage, bees transfer ______ between flowers.", "opts": ["water", "soil", "pollen", "leaves"], "a": 2, "cat": "Reading"}, {"id": 23, "q": "The word “reproduce” in the passage is closest in meaning to ______.", "opts": ["make more of their kind", "move to another place", "become smaller", "stop growing"], "a": 0, "cat": "Reading"}, {"id": 24, "q": "Why is pollination important according to the passage?", "opts": ["It prevents all insects from feeding.", "It supports the growth of fruits and seeds.", "It changes flowers into animals.", "It removes the need for sunlight."], "a": 1, "cat": "Reading"}, {"id": 25, "q": "Which statement is supported by the passage?", "opts": ["Bees collect nectar while visiting flowers.", "Bees transfer pollen only to leaves.", "Pollination happens without flowers.", "All insects pollinate plants."], "a": 0, "cat": "Reading"}, {"id": 26, "q": "Read the passage: Lina's class planned a visit to a nature reserve. They prepared a list of birds to observe and agreed to keep a respectful distance. On arrival, heavy rain changed their plans, so the guide led them to an educational centre where they studied bird photographs and listened to recorded calls. The visit was still useful because they learned how to identify several species. What is the passage mainly about?", "opts": ["A class learning about birds despite a change of plans.", "A family moving to a new town.", "A guide repairing a nature reserve.", "Students preparing for a sports event."], "a": 0, "cat": "Reading"}, {"id": 27, "q": "Why did the class go to the educational centre?", "opts": ["They had forgotten their notebooks.", "Heavy rain changed the original plan.", "The reserve was full of visitors.", "The students refused to see birds."], "a": 1, "cat": "Reading"}, {"id": 28, "q": "The phrase “keep a respectful distance” means ______.", "opts": ["stand close enough to touch the birds", "avoid disturbing the birds", "feed the birds by hand", "follow the birds everywhere"], "a": 1, "cat": "Reading"}, {"id": 29, "q": "What helped the students identify bird species?", "opts": ["Photographs and recorded calls", "A list of local restaurants", "A map of the city", "A weather report"], "a": 0, "cat": "Reading"}, {"id": 30, "q": "Which word best describes the students' attitude by the end?", "opts": ["careless", "disappointed and unwilling", "curious and adaptable", "angry"], "a": 2, "cat": "Reading"}, {"id": 31, "q": "Choose the best translation: “تساعد القراءة المنتظمة على توسيع المعرفة وتنمية التفكير النقدي.”", "opts": ["Regular reading helps expand knowledge and develop critical thinking.", "Reading regularly prevents people from learning.", "Regular writing reduces knowledge and critical thinking.", "Reading is only useful for entertainment."], "a": 0, "cat": "Translation"}, {"id": 32, "q": "Choose the best translation: “يجب علينا حماية الموارد الطبيعية للأجيال القادمة.”", "opts": ["We should waste natural resources for future generations.", "We must protect natural resources for future generations.", "We protected future generations from natural resources.", "Natural resources should protect us in the past."], "a": 1, "cat": "Translation"}, {"id": 33, "q": "Choose the best English sentence for: “لقد تغير مفهوم التعليم من الحفظ إلى التفكير الإبداعي.”", "opts": ["Education changed the concept from creativity to memorization.", "The concept of education has changed from memorization to creative thinking.", "The education concept changing from memory to create thought.", "Education has been change from memorize to creativity."], "a": 1, "cat": "Translation"}, {"id": 34, "q": "Choose the best English sentence for: “تُعد مواقع التواصل الاجتماعي وسيلة سريعة للتواصل.”", "opts": ["Social networking sites are a fast means of communication.", "Social networks is the faster communication mean.", "Social communication sites means fast.", "The social sites were communicate quickly."], "a": 0, "cat": "Translation"}, {"id": 35, "q": "By the time the guests arrived, Mum ______ dinner.", "opts": ["cooks", "has cooked", "had cooked", "will cook"], "a": 2, "cat": "Grammar"}, {"id": 36, "q": "If you study consistently, you ______ your language skills.", "opts": ["improve", "improved yesterday", "would improving", "are improve"], "a": 0, "cat": "Grammar"}, {"id": 37, "q": "The word “generous” is closest in meaning to ______.", "opts": ["selfish", "willing to give", "careless", "uncertain"], "a": 1, "cat": "Vocabulary"}, {"id": 38, "q": "The opposite of “temporary” is ______.", "opts": ["brief", "short-lived", "permanent", "occasional"], "a": 2, "cat": "Vocabulary"}, {"id": 39, "q": "Choose the sentence with the correct comparative structure.", "opts": ["This task is as difficult than the last one.", "This task is more difficult than the last one.", "This task is most difficult as the last one.", "This task is difficult more the last one."], "a": 1, "cat": "Grammar"}, {"id": 40, "q": "A good concluding sentence should ______.", "opts": ["introduce a completely new argument", "repeat every sentence word for word", "bring the main idea to a clear close", "include unrelated information"], "a": 2, "cat": "Writing"}];
+const quiz=document.getElementById('quiz');
+questions.forEach((item,index)=>{
+ const card=document.createElement('section');card.className='card';card.id='q'+item.id;
+ card.innerHTML=`<span class="tag">${item.cat} · Question ${item.id}</span><p class="qtitle">${item.q}</p>`;
+ item.opts.forEach((opt,j)=>{
+  const label=document.createElement('label');label.className='option';
+  label.innerHTML=`<input type="radio" name="q${item.id}" value="${j}"><span><strong>${String.fromCharCode(65+j)}.</strong> ${opt}</span>`;
+  card.appendChild(label);
+ });
+ quiz.appendChild(card);
+});
+function updateProgress(){
+ const count=questions.filter(q=>document.querySelector(`input[name="q${q.id}"]:checked`)).length;
+ document.getElementById('answered').textContent=`Answered: ${count} / ${questions.length}`;
+ document.getElementById('bar').style.width=(count/questions.length*100)+'%';
+}
+quiz.addEventListener('change',updateProgress);
+document.getElementById('submit').addEventListener('click',()=>{
+ let score=0,unanswered=0;
+ questions.forEach(item=>{
+  const card=document.getElementById('q'+item.id);
+  const selected=card.querySelector('input:checked');
+  if(!selected) unanswered++;
+  if(selected && Number(selected.value)===item.a) score++;
+  card.querySelectorAll('.option').forEach((label,j)=>{
+   label.classList.remove('correct','wrong');
+   if(j===item.a) label.classList.add('correct');
+   if(selected && j===Number(selected.value) && j!==item.a) label.classList.add('wrong');
+   label.querySelector('input').disabled=true;
+  });
+  let old=card.querySelector('.feedback');if(old)old.remove();
+  const fb=document.createElement('p');fb.className='feedback';
+  fb.textContent=`Correct answer: ${String.fromCharCode(65+item.a)}. ${item.opts[item.a]}`;
+  card.appendChild(fb);
+ });
+ const pct=Math.round(score/questions.length*100);
+ const result=document.getElementById('result');result.style.display='block';
+ result.innerHTML=`<div class="small">YOUR RESULT</div><div class="score">${score} / ${questions.length}</div><h2>${pct}%</h2><p>${unanswered?`${unanswered} question(s) were left unanswered. `:''}${pct>=85?'Excellent work!':pct>=70?'Good effort — keep practising.':pct>=50?'You are making progress. Review the corrections below.':'Keep practising and use the feedback to improve.'}</p><button class="secondary" onclick="window.print()">Print result</button>`;
+ document.getElementById('submit').disabled=true;
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('reset').addEventListener('click',()=>location.reload());
+</script></body></html>
